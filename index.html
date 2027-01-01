@@ -7,68 +7,107 @@
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #0b0f19;
-            --card-bg: #131a2a;
-            --card-hover: #1a233a;
-            --text-main: #f1f5f9;
+            --bg-color: #070b14;
+            --card-bg: #101726;
+            --card-hover: #172136;
+            --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --accent: #38bdf8;
+            --accent-2: #818cf8;
             --accent-glow: rgba(56, 189, 248, 0.25);
             --border: #1e293b;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
-        body { background-color: var(--bg-color); color: var(--text-main); font-family: 'Inter', sans-serif; line-height: 1.6; }
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08), transparent 35%),
+                              radial-gradient(circle at 85% 80%, rgba(129, 140, 248, 0.08), transparent 35%);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
         h1, h2, h3, .brand { font-family: 'Space Grotesk', sans-serif; }
-        
+
+        /* Scroll Reveal Animation */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Floating Profile Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
         nav {
-            position: sticky; top: 0; background: rgba(11, 15, 25, 0.9); backdrop-filter: blur(10px);
+            position: sticky; top: 0; background: rgba(7, 11, 20, 0.88); backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border); padding: 1rem 5%;
             display: flex; justify-content: space-between; align-items: center; z-index: 100;
         }
         .brand { font-size: 1.3rem; font-weight: 700; letter-spacing: 3px; color: var(--text-main); text-decoration: none; }
         .brand span { color: var(--accent); }
-        .nav-links a { color: var(--text-muted); text-decoration: none; margin-left: 1.5rem; font-size: 0.9rem; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; margin-left: 1.3rem; font-size: 0.9rem; transition: 0.3s; }
         .nav-links a:hover { color: var(--accent); }
 
-        .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-        section { padding: 4rem 0; border-bottom: 1px solid var(--border); }
-        
-        .hero { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-top: 4.5rem; }
+        .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 4.5rem 0; border-bottom: 1px solid var(--border); }
+
+        /* Hero */
+        .hero { display: flex; align-items: center; justify-content: space-between; gap: 2.5rem; padding-top: 4.5rem; }
         .hero-text { flex: 1; }
         .badge {
             display: inline-block; background: var(--accent-glow); color: var(--accent);
-            padding: 0.35rem 0.85rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600;
-            margin-bottom: 1rem; border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 0.35rem 0.9rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600;
+            margin-bottom: 1rem; border: 1px solid rgba(56, 189, 248, 0.35);
         }
-        .hero h1 { font-size: 2.6rem; line-height: 1.2; margin-bottom: 1rem; }
-        .hero p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 1.8rem; }
+        .hero h1 { font-size: 2.7rem; line-height: 1.2; margin-bottom: 0.6rem; }
+        .typing-line { font-size: 1.15rem; color: var(--accent-2); font-weight: 600; min-height: 28px; margin-bottom: 1rem; }
+        .hero p { color: var(--text-muted); font-size: 1rem; margin-bottom: 1.8rem; }
         .hero-img img {
-            width: 210px; height: 210px; border-radius: 50%; object-fit: cover;
-            border: 3px solid var(--accent); box-shadow: 0 0 25px var(--accent-glow);
+            width: 215px; height: 215px; border-radius: 50%; object-fit: cover;
+            border: 3px solid var(--accent); box-shadow: 0 0 30px var(--accent-glow);
+            animation: float 4s ease-in-out infinite;
         }
         .btn {
-            display: inline-block; background: var(--accent); color: #0b0f19;
-            padding: 0.7rem 1.4rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin-right: 0.8rem;
+            display: inline-block; background: var(--accent); color: #070b14;
+            padding: 0.7rem 1.4rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin-right: 0.7rem; transition: 0.25s;
         }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px var(--accent-glow); }
         .btn-outline { background: transparent; color: var(--text-main); border: 1px solid var(--border); }
         .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
-        .section-title { font-size: 1.8rem; margin-bottom: 0.4rem; }
+        .section-title { font-size: 1.85rem; margin-bottom: 0.4rem; }
         .section-subtitle { color: var(--text-muted); margin-bottom: 2rem; }
-        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
         .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
 
-        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; transition: 0.25s; }
-        .card:hover { transform: translateY(-4px); border-color: var(--accent); background: var(--card-hover); }
+        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); border-color: var(--accent); background: var(--card-hover); }
         .card-tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 0.5rem; display: block; }
         .card h3 { font-size: 1.25rem; margin-bottom: 0.6rem; }
-        .card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.2rem; }
+        .card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; }
         .card-link { color: var(--accent); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
 
-        .skills-wrap { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1rem; }
+        /* Live Stats Box */
+        .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; text-align: center; }
+        .stat-item { background: rgba(255,255,255,0.03); padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border); }
+        .stat-num { font-size: 1.4rem; font-weight: 700; color: var(--accent); display: block; }
+        .stat-label { font-size: 0.75rem; color: var(--text-muted); }
+
+        /* Skills */
+        .skills-wrap { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
         .skill-pill { background: var(--card-bg); border: 1px solid var(--border); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
         .skill-pill span { color: var(--accent); margin-right: 5px; }
 
+        /* Interactive Algorithm Visualizer */
+        .sim-box { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 1.8rem; }
+        .controls { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
+        .bars-container { height: 160px; display: flex; align-items: flex-end; justify-content: center; gap: 4px; padding: 10px; background: #070b14; border-radius: 8px; border: 1px solid var(--border); }
+        .bar { background: var(--accent); width: 16px; border-radius: 4px 4px 0 0; transition: height 0.15s ease, background 0.15s; }
+        .sim-btn { background: var(--accent); color: #070b14; border: none; padding: 0.55rem 1.1rem; border-radius: 6px; font-weight: 600; cursor: pointer; }
+        .sim-btn.sec { background: transparent; border: 1px solid var(--text-muted); color: var(--text-main); }
+
+        /* Chess */
         .chess-box { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 2rem; text-align: center; }
         .chess-board { display: grid; grid-template-columns: repeat(4, 65px); grid-template-rows: repeat(4, 65px); justify-content: center; margin: 1.5rem auto; border: 2px solid var(--accent); width: fit-content; }
         .sq { display: flex; align-items: center; justify-content: center; font-size: 2.2rem; cursor: pointer; user-select: none; }
@@ -76,7 +115,6 @@
         .sq.dark { background: #1e293b; }
         .sq.selected { background: rgba(245, 158, 11, 0.5); }
         #puzzle-status { margin-top: 1rem; font-weight: 600; min-height: 24px; color: var(--accent); }
-        .reset-btn { margin-top: 0.8rem; background: transparent; border: 1px solid var(--text-muted); color: var(--text-muted); padding: 0.4rem 1rem; border-radius: 6px; cursor: pointer; }
 
         .fav-list { list-style: none; margin-top: 1rem; }
         .fav-list li { padding: 0.5rem 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; color: var(--text-muted); }
@@ -92,139 +130,301 @@
         <a href="#" class="brand">TAHMID<span>RAHIB</span></a>
         <div class="nav-links">
             <a href="#about">About</a>
+            <a href="#cp-ai">CP & AI</a>
             <a href="#projects">Projects</a>
-            <a href="#chess">Chess Puzzle</a>
+            <a href="#visualizer">Visualizer</a>
+            <a href="#chess">Chess</a>
             <a href="#hobbies">Off-Campus</a>
-            <a href="#contact">Contact</a>
         </div>
     </nav>
 
     <div class="container">
         <!-- Hero Section -->
-        <section class="hero" id="about">
+        <section class="hero reveal active" id="about">
             <div class="hero-text">
                 <span class="badge">CSE 2-1 @ CUET • Chattogram, BD</span>
                 <h1>Tahmid Moontaka Rahib</h1>
-                <p>Computer Science & Engineering undergrad passionate about building local-first web & AI tools, solving problems, and constantly learning new technologies. Off the keyboard, you'll find me analyzing chess positions, watching Real Madrid, or travelling.</p>
+                <div class="typing-line" id="typing-text"></div>
+                <p>Computer Science & Engineering undergrad passionate about problem-solving, AI-assisted development, and building local-first tools. Always eager to learn new things—whether it's an algorithm, a new framework, or world geography.</p>
                 <a href="https://github.com" target="_blank" class="btn">Explore GitHub</a>
-                <a href="https://linktr.ee" target="_blank" class="btn btn-outline">Linktree</a>
+                <a href="https://codeforces.com" target="_blank" class="btn btn-outline">Codeforces</a>
             </div>
             <div class="hero-img">
                 <img src="https://githubusercontent.com" alt="Tahmid Moontaka Rahib">
             </div>
         </section>
 
-        <!-- Academic & Tech Stack -->
-        <section>
-            <h2 class="section-title">Academic & Tech Stack</h2>
-            <p class="section-subtitle">Currently pursuing B.Sc. in Computer Science & Engineering (Level 2, Term 1) at CUET.</p>
+        <!-- Live Codeforces & AI Expertise -->
+        <section id="cp-ai" class="reveal">
+            <h2 class="section-title">Problem Solving & AI Workflow</h2>
+            <p class="section-subtitle">Combining algorithmic thinking on Codeforces with modern AI-assisted engineering.</p>
+
             <div class="grid-2">
+                <!-- Live Codeforces Card -->
                 <div class="card">
-                    <span class="card-tag">University</span>
-                    <h3>Chittagong University of Engineering & Technology (CUET)</h3>
-                    <p>Department of Computer Science & Engineering (CSE) • Level 2, Term 1</p>
+                    <span class="card-tag">Competitive Programming (Live API)</span>
+                    <h3>Codeforces: <span style="color: var(--accent);">nebulasnightmare</span></h3>
+                    <p>Practicing data structures, math, and implementation problems to sharpen core logic.</p>
+                    <div class="stat-grid">
+                        <div class="stat-item">
+                            <span class="stat-num" id="cf-rating">889</span>
+                            <span class="stat-label">Current Rating</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" id="cf-solved">146+</span>
+                            <span class="stat-label">Problems Solved</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" id="cf-rank">Newbie</span>
+                            <span class="stat-label">Rank</span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1.2rem;">
+                        <a href="https://codeforces.com" target="_blank" class="card-link">View Live CF Profile →</a>
+                    </div>
                 </div>
+
+                <!-- AI Expertise Card -->
                 <div class="card">
-                    <span class="card-tag">Background</span>
-                    <h3>Chattogram Collegiate School (CCS22)</h3>
-                    <p>Focused on foundational mathematics, logic, and competitive problem-solving.</p>
+                    <span class="card-tag">Modern Engineering</span>
+                    <h3>AI-Assisted Development & Prompting</h3>
+                    <p>Skilled at leveraging LLMs and AI coding workflows to rapidly prototype, debug, and ship full-stack web tools, interactive games, and civic apps.</p>
+                    <div class="skills-wrap">
+                        <div class="skill-pill"><span>⚡</span> Prompt Engineering</div>
+                        <div class="skill-pill"><span>🤖</span> AI Workflow</div>
+                        <div class="skill-pill"><span>🚀</span> Rapid Prototyping</div>
+                    </div>
                 </div>
             </div>
 
-            <h3 style="margin-top: 2.2rem; font-size: 1.2rem;">Languages & Tools I Work With</h3>
+            <h3 style="margin-top: 2.2rem; font-size: 1.15rem;">Core Languages & Stack</h3>
             <div class="skills-wrap">
                 <div class="skill-pill"><span>#</span> C</div>
                 <div class="skill-pill"><span>#</span> C++</div>
                 <div class="skill-pill"><span>#</span> C#</div>
                 <div class="skill-pill"><span>#</span> Python</div>
                 <div class="skill-pill"><span>#</span> HTML & CSS</div>
-                <div class="skill-pill"><span>#</span> AI-Assisted Dev</div>
-                <div class="skill-pill"><span>#</span> Git & GitHub</div>
+                <div class="skill-pill"><span>#</span> JavaScript</div>
             </div>
         </section>
 
-        <!-- Featured Projects -->
-        <section id="projects">
-            <h2 class="section-title">Featured Projects</h2>
-            <p class="section-subtitle">Local-first web applications and AI tools I've been building.</p>
-            <div class="grid-3">
+        <!-- Dynamic GitHub Projects -->
+        <section id="projects" class="reveal">
+            <h2 class="section-title">Featured & Live GitHub Projects</h2>
+            <p class="section-subtitle">Auto-synced from my GitHub repositories alongside my flagship local tools.</p>
+
+            <div class="grid-2" style="margin-bottom: 1.5rem;">
                 <div class="card">
-                    <span class="card-tag">Local Web App</span>
+                    <span class="card-tag">Flagship • Local Web App</span>
                     <h3>cholo-ctg</h3>
                     <p>A local-first web utility designed specifically for navigating and streamlining daily life and transit in Chattogram.</p>
                     <a href="https://github.com" target="_blank" class="card-link">View on GitHub →</a>
                 </div>
                 <div class="card">
-                    <span class="card-tag">Artificial Intelligence</span>
+                    <span class="card-tag">Flagship • Civic AI</span>
                     <h3>nagorik-ai</h3>
                     <p>An AI-powered civic assistant aimed at making public information and services more accessible for citizens.</p>
                     <a href="https://github.com" target="_blank" class="card-link">View on GitHub →</a>
                 </div>
-                <div class="card">
-                    <span class="card-tag">CS & Algorithms</span>
-                    <h3>25+ GitHub Repositories</h3>
-                    <p>Experiments across C, C++, C#, Python, and web development as I continuously explore and build new things.</p>
-                    <a href="https://github.com" target="_blank" class="card-link">Browse All Repos →</a>
+            </div>
+
+            <!-- Auto-fetched repos container -->
+            <div class="grid-3" id="dynamic-repos"></div>
+        </section>
+
+        <!-- Interactive Algorithm Visualizer (Like Nasif's slider) -->
+        <section id="visualizer" class="reveal">
+            <h2 class="section-title">Interactive: Sorting Visualizer 📊</h2>
+            <p class="section-subtitle">Adjust the array size and watch <strong>Bubble Sort</strong> organize data in real-time.</p>
+            <div class="sim-box">
+                <div class="controls">
+                    <label style="font-size: 0.9rem;">Bars: <strong id="bar-count-label">18</strong>
+                        <input type="range" id="size-slider" min="8" max="30" value="18" oninput="generateBars()">
+                    </label>
+                    <button class="sim-btn" onclick="bubbleSort()">Start Bubble Sort</button>
+                    <button class="sim-btn sec" onclick="generateBars()">Shuffle</button>
                 </div>
+                <div class="bars-container" id="bars-box"></div>
             </div>
         </section>
 
-        <!-- Interactive Mini Chess Puzzle -->
-        <section id="chess">
+        <!-- Interactive Chess Puzzle -->
+        <section id="chess" class="reveal">
             <h2 class="section-title">Quick Chess Challenge ♟️</h2>
-            <p class="section-subtitle">Chess is a huge part of how I think. Can you find <strong>Mate in 1</strong> for White?</p>
+            <p class="section-subtitle">Chess is my favorite way to train calculation. Find <strong>Mate in 1</strong> for White!</p>
             <div class="chess-box">
-                <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>Instructions:</strong> Click the White Rook (♖) and move it to deliver checkmate to the Black King (♚).</p>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Click the White Rook (♖) and move it to checkmate the Black King (♚).</p>
                 <div class="chess-board" id="board"></div>
                 <div id="puzzle-status">White to move. Find the winning square!</div>
-                <button class="reset-btn" onclick="initBoard()">Reset Puzzle</button>
+                <button class="sim-btn sec" style="margin-top: 0.8rem;" onclick="initBoard()">Reset Puzzle</button>
             </div>
         </section>
 
-        <!-- Off-Campus & Hobbies -->
-        <section id="hobbies">
+        <!-- Off-Campus & Hobbies (Including JetPunk) -->
+        <section id="hobbies" class="reveal">
             <h2 class="section-title">Beyond Coding</h2>
-            <p class="section-subtitle">What keeps me energized outside of CSE coursework and projects.</p>
+            <p class="section-subtitle">What I enjoy doing when I step away from the terminal.</p>
             <div class="grid-3">
                 <div class="card">
                     <span class="card-tag">Football Fanatic</span>
                     <h3>Hala Madrid & La Roja</h3>
-                    <p>Die-hard supporter of Real Madrid and Spain. Watching prime Eden Hazard dribble remains pure magic.</p>
+                    <p>Supporting Real Madrid and Spain through thick and thin. Prime Eden Hazard remains unmatched.</p>
                     <ul class="fav-list">
                         <li><span>Club</span> <strong>Real Madrid CF</strong></li>
-                        <li><span>National Team</span> <strong>Spain 🇪🇸</strong></li>
-                        <li><span>All-Time Fav</span> <strong>Eden Hazard</strong></li>
+                        <li><span>Country</span> <strong>Spain 🇪🇸</strong></li>
+                        <li><span>Fav Player</span> <strong>Eden Hazard</strong></li>
                     </ul>
                 </div>
                 <div class="card">
-                    <span class="card-tag">Strategy</span>
-                    <h3>Chess</h3>
-                    <p>Love tactical puzzles, endgame calculation, and rapid games. Always up for a challenge on the 64 squares.</p>
+                    <span class="card-tag">Fav Off-Time Job</span>
+                    <h3>JetPunk Quizzes & Geography</h3>
+                    <p>Love testing my memory and speed on world capitals, flags, borders, and trivia quizzes on JetPunk.</p>
+                    <a href="https://www.jetpunk.com/users/tahmimoontakabd" target="_blank" class="card-link">Visit My JetPunk Profile →</a>
                 </div>
                 <div class="card">
-                    <span class="card-tag">Exploration</span>
-                    <h3>Travelling</h3>
-                    <p>Exploring new places, hills, and cities whenever I get a break from semester exams and coding sprints.</p>
+                    <span class="card-tag">Strategy & Exploration</span>
+                    <h3>Chess & Travelling</h3>
+                    <p>Playing rapid chess games, solving tactical puzzles, and travelling to new places whenever semester breaks hit.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Footer / Contact -->
+        <!-- Footer -->
         <footer id="contact">
             <h2 class="section-title" style="font-size: 1.5rem;">Let's Connect</h2>
-            <p>Want to collaborate on a CS project, talk football, or play a game of chess?</p>
+            <p>Open to collaborating on CS projects, AI tools, or a quick chess match.</p>
             <div class="social-links" style="margin: 1.2rem 0;">
                 <a href="https://github.com" target="_blank">GitHub</a>
+                <a href="https://codeforces.com" target="_blank">Codeforces</a>
+                <a href="https://www.jetpunk.com/users/tahmimoontakabd" target="_blank">JetPunk</a>
                 <a href="https://linktr.ee" target="_blank">Linktree</a>
             </div>
-            <p style="font-size: 0.85rem;">© 2027 Tahmid Moontaka Rahib • Built with AI & Hosted on GitHub Pages</p>
+            <p style="font-size: 0.85rem;">© 2027 Tahmid Moontaka Rahib • CSE, CUET</p>
         </footer>
     </div>
 
     <script>
-        let pieces = {};
-        let selected = null;
+        // 1. Typing Effect in Hero
+        const roles = [
+            "CSE Undergrad @ CUET (2-1)",
+            "Problem Solver (146+ on Codeforces)",
+            "AI-Assisted Web Developer",
+            "Chess Enthusiast & JetPunk Quizzer"
+        ];
+        let roleIdx = 0, charIdx = 0, isDeleting = false;
+        function typeEffect() {
+            const current = roles[roleIdx];
+            const el = document.getElementById('typing-text');
+            el.innerText = isDeleting ? current.substring(0, charIdx--) : current.substring(0, charIdx++);
+            if (!isDeleting && charIdx === current.length + 1) {
+                isDeleting = true;
+                setTimeout(typeEffect, 1400);
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                roleIdx = (roleIdx + 1) % roles.length;
+                setTimeout(typeEffect, 300);
+            } else {
+                setTimeout(typeEffect, isDeleting ? 45 : 85);
+            }
+        }
+        typeEffect();
 
+        // 2. Scroll Reveal Animation
+        window.addEventListener('scroll', () => {
+            document.querySelectorAll('.reveal').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 80) {
+                    el.classList.add('active');
+                }
+            });
+        });
+
+        // 3. Live Codeforces API Fetch (nebulasnightmare)
+        async function fetchCodeforces() {
+            try {
+                const res = await fetch('https://codeforces.com');
+                const data = await res.json();
+                if (data.status === 'OK') {
+                    const user = data.result[0];
+                    if (user.rating) document.getElementById('cf-rating').innerText = user.rating;
+                    if (user.rank) document.getElementById('cf-rank').innerText = user.rank.charAt(0).toUpperCase() + user.rank.slice(1);
+                }
+                const subRes = await fetch('https://codeforces.com');
+                const subData = await subRes.json();
+                if (subData.status === 'OK') {
+                    const solved = new Set();
+                    subData.result.forEach(sub => {
+                        if (sub.verdict === 'OK') solved.add(`${sub.problem.contestId}-${sub.problem.index}`);
+                    });
+                    if (solved.size > 0) document.getElementById('cf-solved').innerText = solved.size;
+                }
+            } catch (e) { console.log("CF API fallback active"); }
+        }
+        fetchCodeforces();
+
+        // 4. Live GitHub Repositories Fetch
+        async function fetchGitHubRepos() {
+            try {
+                const res = await fetch('https://github.com');
+                const repos = await res.json();
+                const container = document.getElementById('dynamic-repos');
+                container.innerHTML = '';
+                repos.filter(r => !r.name.includes('github.io')).slice(0, 3).forEach(repo => {
+                    container.innerHTML += `
+                        <div class="card">
+                            <span class="card-tag">${repo.language || 'Code'}</span>
+                            <h3>${repo.name}</h3>
+                            <p>${repo.description || 'Repository exploring software development & problem solving.'}</p>
+                            <a href="${repo.html_url}" target="_blank" class="card-link">Source Code →</a>
+                        </div>`;
+                });
+            } catch (e) { console.log("GitHub API fallback"); }
+        }
+        fetchGitHubRepos();
+
+        // 5. Interactive Sorting Visualizer
+        let array = [];
+        let isSorting = false;
+        function generateBars() {
+            if (isSorting) return;
+            const count = document.getElementById('size-slider').value;
+            document.getElementById('bar-count-label').innerText = count;
+            const box = document.getElementById('bars-box');
+            box.innerHTML = '';
+            array = [];
+            for (let i = 0; i < count; i++) {
+                const val = Math.floor(Math.random() * 120) + 20;
+                array.push(val);
+                const bar = document.createElement('div');
+                bar.className = 'bar';
+                bar.style.height = `${val}px`;
+                box.appendChild(bar);
+            }
+        }
+        async function bubbleSort() {
+            if (isSorting) return;
+            isSorting = true;
+            const bars = document.getElementsByClassName('bar');
+            for (let i = 0; i < array.length; i++) {
+                for (let j = 0; j < array.length - i - 1; j++) {
+                    bars[j].style.background = '#f59e0b';
+                    bars[j + 1].style.background = '#f59e0b';
+                    await new Promise(r => setTimeout(r, 45));
+                    if (array[j] > array[j + 1]) {
+                        [array[j], array[j + 1]] = [array[j + 1], array[j]];
+                        bars[j].style.height = `${array[j]}px`;
+                        bars[j + 1].style.height = `${array[j + 1]}px`;
+                    }
+                    bars[j].style.background = '#38bdf8';
+                    bars[j + 1].style.background = '#38bdf8';
+                }
+                bars[array.length - i - 1].style.background = '#4ade80';
+            }
+            isSorting = false;
+        }
+        generateBars();
+
+        // 6. Interactive Chess Puzzle
+        let pieces = {}, selected = null;
         function initBoard() {
             pieces = { '0-0': '♚', '2-1': '♔', '3-3': '♖' };
             selected = null;
@@ -232,7 +432,6 @@
             document.getElementById('puzzle-status').style.color = "#38bdf8";
             renderBoard();
         }
-
         function renderBoard() {
             const board = document.getElementById('board');
             board.innerHTML = '';
@@ -248,7 +447,6 @@
                 }
             }
         }
-
         function handleSquareClick(r, c) {
             const key = `${r}-${c}`;
             const status = document.getElementById('puzzle-status');
@@ -259,7 +457,7 @@
                     pieces['0-3'] = '♖';
                     selected = null;
                     renderBoard();
-                    status.innerText = "Checkmate! 🎉 Brilliant move, Tahmid would be proud!";
+                    status.innerText = "Checkmate! 🎉 Brilliant move!";
                     status.style.color = "#4ade80";
                 } else {
                     status.innerText = "Not checkmate! Hint: Deliver a back-rank check with the Rook.";
